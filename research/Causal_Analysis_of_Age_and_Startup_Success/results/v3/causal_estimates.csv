@@ -1,0 +1,93 @@
+scenario,treatment,n,treated,estimator,estimate,lo,hi,E_value
+A all cohorts,H2 Ivy League (total effect),957,158.0,g-comp RD,-0.023416548644123014,-0.1173149017752463,0.06812728573053144,
+A all cohorts,H2 Ivy League (total effect),957,158.0,g-comp RR,0.9605184349673465,0.8035380797028894,1.1163443075938855,1.2479715556715265
+A all cohorts,H2 Ivy League (total effect),957,158.0,IPW,-0.03754047761134893,-0.1344776399343937,0.07113910993821468,
+A all cohorts,H2 Ivy League (total effect),957,158.0,AIPW,-0.037021596548981586,-0.13628191990426805,0.07291575534951833,
+A all cohorts,H2 Ivy League (total effect),957,158.0,Matched ATT,0.03164556962025317,,,
+A all cohorts,H2 Ivy League (adjusting for age),957,158.0,g-comp RD,-0.026091321286705216,-0.1385440347279859,0.06623444487924589,
+A all cohorts,H2 Ivy League (adjusting for age),957,158.0,g-comp RR,0.9560391847392697,0.776720441417118,1.1183095687818998,1.2652915959736215
+A all cohorts,H2 Ivy League (adjusting for age),957,158.0,IPW,-0.04560765146023105,-0.13977447034580948,0.06515961789469835,
+A all cohorts,H2 Ivy League (adjusting for age),957,158.0,AIPW,-0.04703031299207603,-0.14812884370599874,0.07155326345423065,
+A all cohorts,H2 Ivy League (adjusting for age),957,158.0,Matched ATT,-0.0379746835443038,,,
+A all cohorts,H3 Master's/PhD vs bachelor's (total effect),781,343.0,g-comp RD,0.026438459855696594,-0.05356621855379231,0.09520393947199314,
+A all cohorts,H3 Master's/PhD vs bachelor's (total effect),781,343.0,g-comp RR,1.0448912911694797,0.9168977866750501,1.1703147690390432,1.2614704203401887
+A all cohorts,H3 Master's/PhD vs bachelor's (total effect),781,343.0,IPW,0.030184783577434593,-0.048165709244030804,0.10400770185944361,
+A all cohorts,H3 Master's/PhD vs bachelor's (total effect),781,343.0,AIPW,0.02765431279769905,-0.045413743227946786,0.09886245265203844,
+A all cohorts,H3 Master's/PhD vs bachelor's (total effect),781,343.0,Matched ATT,0.11607142857142858,,,
+A all cohorts,H3 Master's/PhD vs bachelor's (adjusting for age),781,343.0,g-comp RD,0.0200777315547932,-0.045397894860191634,0.09894265267829835,
+A all cohorts,H3 Master's/PhD vs bachelor's (adjusting for age),781,343.0,g-comp RR,1.0339289037788517,0.9271021202307634,1.179370474555664,1.2212256583969878
+A all cohorts,H3 Master's/PhD vs bachelor's (adjusting for age),781,343.0,IPW,0.02296478177003003,-0.0436553717697377,0.0891690956297925,
+A all cohorts,H3 Master's/PhD vs bachelor's (adjusting for age),781,343.0,AIPW,0.018650589870237964,-0.051471401620061155,0.08727013813864654,
+A all cohorts,H3 Master's/PhD vs bachelor's (adjusting for age),781,343.0,Matched ATT,0.008771929824561403,,,
+A all cohorts,H1 Age 30+ vs younger,1052,289.0,g-comp RD,0.043740962089914626,-0.046693530701776946,0.12098212589770443,
+A all cohorts,H1 Age 30+ vs younger,1052,289.0,g-comp RR,1.0767306653904358,0.9214045222201134,1.2250935792699313,1.3641645889306033
+A all cohorts,H1 Age 30+ vs younger,1052,289.0,IPW,0.06394276910087682,-0.026219642651526417,0.1392483948574752,
+A all cohorts,H1 Age 30+ vs younger,1052,289.0,AIPW,0.06237345106741948,-0.029056024592976994,0.1360166564503506,
+A all cohorts,H1 Age 30+ vs younger,1052,289.0,Matched ATT,0.20220588235294118,,,
+A all cohorts,H1 Age 30+ vs younger (also adjusting for education),781,208.0,g-comp RD,0.03365104487033188,-0.06646358816167516,0.11768143463244894,
+A all cohorts,H1 Age 30+ vs younger (also adjusting for education),781,208.0,g-comp RR,1.0568628887938718,0.8947797722508735,1.216640042017416,1.3020083087303984
+A all cohorts,H1 Age 30+ vs younger (also adjusting for education),781,208.0,IPW,0.05247874699675947,-0.03307475499961151,0.1415598016832455,
+A all cohorts,H1 Age 30+ vs younger (also adjusting for education),781,208.0,AIPW,0.05650143547787523,-0.035839496916199934,0.14488158869159232,
+A all cohorts,H1 Age 30+ vs younger (also adjusting for education),781,208.0,Matched ATT,0.0,,,
+A mature cohorts,H2 Ivy League (total effect),740,111.0,g-comp RD,-0.05267252034104586,-0.14283525263444477,0.06559214679177583,
+A mature cohorts,H2 Ivy League (total effect),740,111.0,g-comp RR,0.9082871289051071,0.7535527082529568,1.1134772745972894,1.4343936938414388
+A mature cohorts,H2 Ivy League (total effect),740,111.0,IPW,-0.057158066397896334,-0.15852284543564613,0.08109793984239881,
+A mature cohorts,H2 Ivy League (total effect),740,111.0,AIPW,-0.053105473687595245,-0.15551130542148672,0.07836863873679271,
+A mature cohorts,H2 Ivy League (total effect),740,111.0,Matched ATT,0.21100917431192662,,,
+A mature cohorts,H2 Ivy League (adjusting for age),740,111.0,g-comp RD,-0.05678568378190152,-0.17712556226848467,0.05544514395180231,
+A mature cohorts,H2 Ivy League (adjusting for age),740,111.0,g-comp RR,0.9012292053713958,0.6883496756799744,1.0976954095815243,1.458317378432788
+A mature cohorts,H2 Ivy League (adjusting for age),740,111.0,IPW,-0.06763031110294926,-0.17364643851155956,0.05390698490037245,
+A mature cohorts,H2 Ivy League (adjusting for age),740,111.0,AIPW,-0.06403597274502823,-0.16941740562074378,0.05488318352775817,
+A mature cohorts,H2 Ivy League (adjusting for age),740,111.0,Matched ATT,-0.0990990990990991,,,
+A mature cohorts,H3 Master's/PhD vs bachelor's (total effect),599,255.0,g-comp RD,0.018215227410533497,-0.06959337525258333,0.10004047916771822,
+A mature cohorts,H3 Master's/PhD vs bachelor's (total effect),599,255.0,g-comp RR,1.0319621981961955,0.8818102655139002,1.1805539890535897,1.2135765707269188
+A mature cohorts,H3 Master's/PhD vs bachelor's (total effect),599,255.0,IPW,0.021930241707275644,-0.0529524881000006,0.09618101317786502,
+A mature cohorts,H3 Master's/PhD vs bachelor's (total effect),599,255.0,AIPW,0.01916487631036025,-0.056990821372567356,0.09673688841991522,
+A mature cohorts,H3 Master's/PhD vs bachelor's (total effect),599,255.0,Matched ATT,0.07569721115537849,,,
+A mature cohorts,H3 Master's/PhD vs bachelor's (adjusting for age),599,255.0,g-comp RD,0.010041141245750507,-0.08724170037449464,0.09126076619434913,
+A mature cohorts,H3 Master's/PhD vs bachelor's (adjusting for age),599,255.0,g-comp RR,1.0175119758463727,0.8583684000575644,1.1734520548732488,1.1509984738318115
+A mature cohorts,H3 Master's/PhD vs bachelor's (adjusting for age),599,255.0,IPW,0.014514677272663534,-0.07861914752501058,0.09162892462025005,
+A mature cohorts,H3 Master's/PhD vs bachelor's (adjusting for age),599,255.0,AIPW,0.009046004300179697,-0.07978330408387256,0.08819639231633912,
+A mature cohorts,H3 Master's/PhD vs bachelor's (adjusting for age),599,255.0,Matched ATT,0.06666666666666667,,,
+A mature cohorts,H1 Age 30+ vs younger,817,192.0,g-comp RD,0.06409945468102918,-0.017876716402489747,0.1598318650501945,
+A mature cohorts,H1 Age 30+ vs younger,817,192.0,g-comp RR,1.1177699169798403,0.9679084406331998,1.2971074976388588,1.4805917331999772
+A mature cohorts,H1 Age 30+ vs younger,817,192.0,IPW,0.06792385382097754,-0.020668407609744973,0.15796507695369122,
+A mature cohorts,H1 Age 30+ vs younger,817,192.0,AIPW,0.06461496677723536,-0.02211196090108827,0.15649641823530147,
+A mature cohorts,H1 Age 30+ vs younger,817,192.0,Matched ATT,0.192090395480226,,,
+A mature cohorts,H1 Age 30+ vs younger (also adjusting for education),599,132.0,g-comp RD,0.03988817344999329,-0.06165732442363906,0.144633760592812,
+A mature cohorts,H1 Age 30+ vs younger (also adjusting for education),599,132.0,g-comp RR,1.0701179497384048,0.8939579578192687,1.275599885499807,1.3440421666560083
+A mature cohorts,H1 Age 30+ vs younger (also adjusting for education),599,132.0,IPW,0.04449996502063802,-0.05467358995421768,0.1461425869151619,
+A mature cohorts,H1 Age 30+ vs younger (also adjusting for education),599,132.0,AIPW,0.046686677732861365,-0.056105232804103906,0.14696620890469064,
+A mature cohorts,H1 Age 30+ vs younger (also adjusting for education),599,132.0,Matched ATT,0.10236220472440945,,,
+B mature cohorts,H2 Ivy League (total effect),979,142.0,g-comp RD,-0.03037014224454221,-0.12219032737808384,0.06629235076807737,
+B mature cohorts,H2 Ivy League (total effect),979,142.0,g-comp RR,0.9297666426918245,0.7319992665849822,1.1629303365263401,1.3605734062199213
+B mature cohorts,H2 Ivy League (total effect),979,142.0,IPW,-0.010845260667785128,-0.12788513054946934,0.0835000660754089,
+B mature cohorts,H2 Ivy League (total effect),979,142.0,AIPW,-0.006945605637650185,-0.12097007525157737,0.09551092313022923,
+B mature cohorts,H2 Ivy League (total effect),979,142.0,Matched ATT,0.02112676056338028,,,
+B mature cohorts,H2 Ivy League (adjusting for age),979,142.0,g-comp RD,-0.03225529472537342,-0.12911981798141287,0.06817690788626078,
+B mature cohorts,H2 Ivy League (adjusting for age),979,142.0,g-comp RR,0.9254551229393799,0.7021635559139783,1.1608617038416886,1.3755708361889685
+B mature cohorts,H2 Ivy League (adjusting for age),979,142.0,IPW,-0.01626614577320462,-0.12068095948534066,0.11160628862552277,
+B mature cohorts,H2 Ivy League (adjusting for age),979,142.0,AIPW,-0.016375253556124056,-0.11326890433021793,0.11078452482964739,
+B mature cohorts,H2 Ivy League (adjusting for age),979,142.0,Matched ATT,0.028169014084507043,,,
+B mature cohorts,H3 Master's/PhD vs bachelor's (total effect),779,348.0,g-comp RD,-0.015520951317809673,-0.08525971492775011,0.0551994283858579,
+B mature cohorts,H3 Master's/PhD vs bachelor's (total effect),779,348.0,g-comp RR,0.9655913729311336,0.8281190968748564,1.1367854840014386,1.2277404901333147
+B mature cohorts,H3 Master's/PhD vs bachelor's (total effect),779,348.0,IPW,-0.01617291833801604,-0.07332067458785742,0.055264999627397934,
+B mature cohorts,H3 Master's/PhD vs bachelor's (total effect),779,348.0,AIPW,-0.017646606688919386,-0.07759175455570379,0.05438353550033825,
+B mature cohorts,H3 Master's/PhD vs bachelor's (total effect),779,348.0,Matched ATT,-0.0029154518950437317,,,
+B mature cohorts,H3 Master's/PhD vs bachelor's (adjusting for age),779,348.0,g-comp RD,-0.01784215038110515,-0.10707072973239491,0.05494219890863543,
+B mature cohorts,H3 Master's/PhD vs bachelor's (adjusting for age),779,348.0,g-comp RR,0.9605363855283741,0.7911209505786537,1.1260147860218548,1.2479012022678646
+B mature cohorts,H3 Master's/PhD vs bachelor's (adjusting for age),779,348.0,IPW,-0.020553563880804315,-0.09985134083614854,0.04733279336205621,
+B mature cohorts,H3 Master's/PhD vs bachelor's (adjusting for age),779,348.0,AIPW,-0.02445891083622348,-0.10564319920775117,0.04613316147263274,
+B mature cohorts,H3 Master's/PhD vs bachelor's (adjusting for age),779,348.0,Matched ATT,0.03206997084548105,,,
+B mature cohorts,H1 Age 30+ vs younger,1080,262.0,g-comp RD,0.04005584365393522,-0.03549893414330203,0.12325032004098564,
+B mature cohorts,H1 Age 30+ vs younger,1080,262.0,g-comp RR,1.0969010570141586,0.9112144759367397,1.3108903351030479,1.4229238658245544
+B mature cohorts,H1 Age 30+ vs younger,1080,262.0,IPW,0.04160249966303753,-0.03481950995755371,0.11497434237678326,
+B mature cohorts,H1 Age 30+ vs younger,1080,262.0,AIPW,0.03784448733662775,-0.04070016648553704,0.10797249502017219,
+B mature cohorts,H1 Age 30+ vs younger,1080,262.0,Matched ATT,0.17938931297709923,,,
+B mature cohorts,H1 Age 30+ vs younger (also adjusting for education),779,180.0,g-comp RD,0.017395592736433818,-0.06814058568210254,0.09341369801167267,
+B mature cohorts,H1 Age 30+ vs younger (also adjusting for education),779,180.0,g-comp RR,1.0395290487048705,0.8474770806539453,1.2263988209299932,1.2422396660794484
+B mature cohorts,H1 Age 30+ vs younger (also adjusting for education),779,180.0,IPW,0.020587012046585695,-0.05787449705482755,0.09355782496305282,
+B mature cohorts,H1 Age 30+ vs younger (also adjusting for education),779,180.0,AIPW,0.021373970981125763,-0.059073879646332914,0.09556097035327737,
+B mature cohorts,H1 Age 30+ vs younger (also adjusting for education),779,180.0,Matched ATT,0.07222222222222222,,,
+A all cohorts,H1 +5 years of age,1052,,g-comp RD,0.028204746618157972,-0.011051967310190104,0.06974672314096257,1.2738864127846041
+A mature cohorts,H1 +5 years of age,817,,g-comp RD,0.03654005487715806,0.001917124660723241,0.08513978263493106,1.3290949261725913

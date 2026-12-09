@@ -1,0 +1,55 @@
+scenario,treatment,matched_pairs,only_treated_succeeded,only_comparison_succeeded,gamma,worst_case_p
+A all cohorts,H2 Ivy League,158,41,21,1.0,0.015134080997447081
+A all cohorts,H2 Ivy League,158,41,21,1.1,0.03978925733902801
+A all cohorts,H2 Ivy League,158,41,21,1.2,0.08609530416911415
+A all cohorts,H2 Ivy League,158,41,21,1.3,0.1599454884406613
+A all cohorts,H2 Ivy League,158,41,21,1.5,0.39375473904136654
+A all cohorts,H2 Ivy League,158,41,21,1.75,0.7914419980527312
+A all cohorts,H2 Ivy League,158,41,21,2.0,1.0
+A all cohorts,H2 Ivy League,158,41,21,2.5,1.0
+A all cohorts,H2 Ivy League,158,41,21,3.0,1.0
+A all cohorts,H3 Master's/PhD vs bachelor's,286,63,46,1.0,0.12500454132583333
+A all cohorts,H3 Master's/PhD vs bachelor's,286,63,46,1.1,0.29987317582663076
+A all cohorts,H3 Master's/PhD vs bachelor's,286,63,46,1.2,0.5594890070530566
+A all cohorts,H3 Master's/PhD vs bachelor's,286,63,46,1.3,0.8665926130731217
+A all cohorts,H3 Master's/PhD vs bachelor's,286,63,46,1.5,1.0
+A all cohorts,H3 Master's/PhD vs bachelor's,286,63,46,1.75,1.0
+A all cohorts,H3 Master's/PhD vs bachelor's,286,63,46,2.0,1.0
+A all cohorts,H3 Master's/PhD vs bachelor's,286,63,46,2.5,1.0
+A all cohorts,H3 Master's/PhD vs bachelor's,286,63,46,3.0,1.0
+A all cohorts,H1 Age 30+ vs younger,240,78,30,1.0,4.314751521794875e-06
+A all cohorts,H1 Age 30+ vs younger,240,78,30,1.1,3.9836144810920656e-05
+A all cohorts,H1 Age 30+ vs younger,240,78,30,1.2,0.0002466945865490373
+A all cohorts,H1 Age 30+ vs younger,240,78,30,1.3,0.001112452291940371
+A all cohorts,H1 Age 30+ vs younger,240,78,30,1.5,0.011026740965726558
+A all cohorts,H1 Age 30+ vs younger,240,78,30,1.75,0.07541432719463885
+A all cohorts,H1 Age 30+ vs younger,240,78,30,2.0,0.2600930711726326
+A all cohorts,H1 Age 30+ vs younger,240,78,30,2.5,0.9515259723724258
+A all cohorts,H1 Age 30+ vs younger,240,78,30,3.0,1.0
+A mature cohorts,H2 Ivy League,109,31,14,1.0,0.016094360031274842
+A mature cohorts,H2 Ivy League,109,31,14,1.1,0.03668199637135368
+A mature cohorts,H2 Ivy League,109,31,14,1.2,0.07177414232005533
+A mature cohorts,H2 Ivy League,109,31,14,1.3,0.12451343940925512
+A mature cohorts,H2 Ivy League,109,31,14,1.5,0.2860799251042848
+A mature cohorts,H2 Ivy League,109,31,14,1.75,0.5705846338624998
+A mature cohorts,H2 Ivy League,109,31,14,2.0,0.8883121972717476
+A mature cohorts,H2 Ivy League,109,31,14,2.5,1.0
+A mature cohorts,H2 Ivy League,109,31,14,3.0,1.0
+A mature cohorts,H3 Master's/PhD vs bachelor's,219,55,36,1.0,0.058573528410188855
+A mature cohorts,H3 Master's/PhD vs bachelor's,219,55,36,1.1,0.15058582848390045
+A mature cohorts,H3 Master's/PhD vs bachelor's,219,55,36,1.2,0.3057727267907104
+A mature cohorts,H3 Master's/PhD vs bachelor's,219,55,36,1.3,0.5188377945504596
+A mature cohorts,H3 Master's/PhD vs bachelor's,219,55,36,1.5,1.0
+A mature cohorts,H3 Master's/PhD vs bachelor's,219,55,36,1.75,1.0
+A mature cohorts,H3 Master's/PhD vs bachelor's,219,55,36,2.0,1.0
+A mature cohorts,H3 Master's/PhD vs bachelor's,219,55,36,2.5,1.0
+A mature cohorts,H3 Master's/PhD vs bachelor's,219,55,36,3.0,1.0
+A mature cohorts,H1 Age 30+ vs younger,161,51,18,1.0,8.768662462846019e-05
+A mature cohorts,H1 Age 30+ vs younger,161,51,18,1.1,0.00041023008910393954
+A mature cohorts,H1 Age 30+ vs younger,161,51,18,1.2,0.0014726391735707068
+A mature cohorts,H1 Age 30+ vs younger,161,51,18,1.3,0.004281402829715274
+A mature cohorts,H1 Age 30+ vs younger,161,51,18,1.5,0.022406056851794292
+A mature cohorts,H1 Age 30+ vs younger,161,51,18,1.75,0.09408048446888748
+A mature cohorts,H1 Age 30+ vs younger,161,51,18,2.0,0.24820028016656295
+A mature cohorts,H1 Age 30+ vs younger,161,51,18,2.5,0.7596551251356058
+A mature cohorts,H1 Age 30+ vs younger,161,51,18,3.0,1.0
