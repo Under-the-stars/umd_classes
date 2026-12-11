@@ -246,7 +246,7 @@ files are not stored in this repository.
 |---|---|
 | `03_analysis_2002.py` | **Founder-level.** Every founder is one observation, so it shows how a founder's age, school and degree relate to the success of their company. |
 | `04_analysis_v2.py` | **Grouped by company.** Same questions with standard errors grouped by company, exact YC batch instead of broad periods, a mature-cohorts check, and age-error (SIMEX) sensitivity. Use it for how sure we can be. |
-| `05_causal_analysis.py` | **Causal framing.** G-computation, IPW, AIPW and propensity matching with company-resampled intervals, E-values, placebo shuffles, Rosenbaum bounds and balance checks. |
+| `05_causal_analysis.py` | **Causal framing.** G-computation, IPW, AIPW and propensity matching with company-resampled intervals, E-values, placebo shuffles, Rosenbaum bounds, balance checks and a same-batch matched design. |
 
 ```
 pip install pandas openpyxl numpy scipy statsmodels scikit-learn matplotlib
@@ -379,39 +379,63 @@ companies resampled), g-computation, on all cohorts and on mature cohorts.*
 - **E-values** are 1.2 to 1.5. A modest unmeasured factor, such as founder
   ability, would be enough to explain away the plain estimates, so they are
   read as direction and size, not proof.
-- **Rosenbaum bounds** on matched pairs of similar founders (each comparison
-  founder used once). Gamma is the strength of a hidden factor, where 1 means
-  none.
+- **First matched design (retired).** Matching each treated founder to the
+  closest comparison founder on the propensity score gave a much larger age
+  effect (about +20 points). The balance check showed why: matched pairs often
+  came from different YC batches (for example batch differences of 0.21 to 0.33
+  standardized units), and batch is a strong driver of exit. This version is not
+  used for conclusions.
+- **Cleaner matched design.** Each treated founder is matched only to a
+  comparison founder from the **same YC batch**, with one founder per company,
+  repeated over 40 random draws. Intervals come from resampling companies, and
+  the Rosenbaum p-value is the median over the draws.
 
-| Comparison | Matched pairs | Treated succeeded / comparison succeeded | Holds up to |
+![Cleaner matched design](figures/matched_design_v2.png)
+
+*Matched change in the probability of exit (same YC batch, one founder per
+company, 95% interval from resampling companies).*
+
+| Comparison | Pairs per draw (median) | Matched change in exit probability | Rosenbaum p at Gamma 1 |
 |---|---|---|---|
-| Age 30+ vs younger, all cohorts | 240 | 78 / 30 | Gamma 1.5 |
-| Age 30+ vs younger, mature cohorts | 161 | 51 / 18 | Gamma 1.5 |
-| Ivy League, all cohorts | 158 | 41 / 21 | Gamma 1.1 |
-| Ivy League, mature cohorts | 109 | 31 / 14 | Gamma 1.1 |
-| Master's or PhD, all cohorts | 286 | 63 / 46 | Not significant |
-| Master's or PhD, mature cohorts | 219 | 55 / 36 | Not significant |
+| Age 30+ vs younger, all cohorts | 111 of 166 treated companies | +5.9 points (-6.3 to +19.4) | 0.43 |
+| Age 30+ vs younger, mature cohorts | 80 of 113 | +12.2 (-6.5 to +25.6) | 0.15 |
+| Ivy League, all cohorts | 78 of 91 | -2.1 (-18.7 to +11.0) | 0.72 |
+| Ivy League, mature cohorts | 57 of 65 | -4.1 (-24.5 to +10.1) | 0.80 |
+| Master's or PhD, all cohorts | 128 of 207 | -0.7 (-9.1 to +12.3) | 0.78 |
+| Master's or PhD, mature cohorts | 107 of 155 | +0.6 (-14.7 to +13.3) | 0.79 |
 
-- **Age** is the result with the most support: among matched pairs, the older
-  founder's company did better about 2.5 to 3 times as often, and this survives
-  a hidden factor of moderate strength.
-- **Ivy League is inconclusive.** The matched pairs favor Ivy founders, but only
-  up to a very small hidden factor, and the model-based estimates and raw rates
-  (56% vs 59%) say the opposite or nothing.
-- Matched founders are well balanced (standardized differences mostly 0.08 to
-  0.16). The matched estimates for age (about +20 points) are larger than the
-  model-based ones, and the Rosenbaum p-values treat pairs as independent even
-  though cofounders appear in different pairs. The matched results are therefore
-  a supporting check, and the primary estimates are g-computation, IPW and AIPW.
+- With batch matched exactly, the age estimate falls to the same range as the
+  model-based estimates (+6 to +12 points, against +4 to +7), which supports
+  the g-computation, IPW and AIPW results as the primary estimates.
+- None of the cleaner matched comparisons is statistically significant, even
+  with no hidden bias (Rosenbaum p above 0.05 at Gamma 1). They are read as
+  agreement in direction and size, and not as proof, so the results are not
+  described as robust to a hidden factor.
+
+**Overlap check.** For each comparison, the propensity score plots show how
+similar the treated and comparison founders are. Where the two histograms
+overlap, a fair comparison is possible. Scores ran from about 0.03 to 0.8, so
+every group has comparable founders on the other side.
+
+| | Age 30+ vs younger | Ivy League | Master's or PhD |
+|---|---|---|---|
+| **All cohorts (outcome A)** | ![](figures/overlap_age_old_A_all_cohorts.png) | ![](figures/overlap_ivy_A_all_cohorts.png) | ![](figures/overlap_has_grad_A_all_cohorts.png) |
+| **Mature cohorts (outcome A)** | ![](figures/overlap_age_old_A_mature_cohorts.png) | ![](figures/overlap_ivy_A_mature_cohorts.png) | ![](figures/overlap_has_grad_A_mature_cohorts.png) |
+| **Mature cohorts (outcome B)** | ![](figures/overlap_age_old_B_mature_cohorts.png) | ![](figures/overlap_ivy_B_mature_cohorts.png) | ![](figures/overlap_has_grad_B_mature_cohorts.png) |
+
+*Propensity score overlap for each comparison. Each plot is for the version of
+the model that also adjusts for age (Ivy League and degree) or education (age),
+which is the last one the script draws.*
 
 ### 8.4 Summary
 
-Under the stated assumptions, older founders show a modest and consistent
-advantage (about 3 to 7 points in the probability of exit). It is the one result
-that holds up in matched pairs against a moderate hidden factor, although the
-model-based intervals include zero. Attending an Ivy League school and holding a
-master's or PhD show no detectable benefit, and large effects are ruled out. All
-three analyses agree.
+Under the stated assumptions, older founders show a small positive tendency in
+the probability of exit: about +3 to +7 points in the model-based estimates and
++6 to +12 points in the cleaner matched design. The direction is the same in
+every method, but the intervals include zero, so it is a tendency we cannot
+separate from chance. Attending an Ivy League school and holding a master's or
+PhD show no detectable benefit, and the model-based intervals rule out large
+effects. All three analyses agree.
 
 ---
 
@@ -432,6 +456,9 @@ three analyses agree.
   not possible yet.
 - **Higher degrees are undercounted**, because the scrape keeps only two
   schools per person, and about 28% of founders have no known degree.
+- **Prior work experience is only partly observed.** The scrape lists each
+  founder's current job and one previous job, not the full history, so H5
+  (relevant experience) cannot be tested properly.
 - **Few founders are over 40** (38) and few teams have a large age spread (20),
   so nothing is claimed about older founders or very mixed teams.
 - **Cofounders share one outcome.** The grouped and causal analyses account for
@@ -445,9 +472,11 @@ three analyses agree.
 
 ## 10. Next Steps and Extensions
 
-- Look up exit and shutdown dates from public sources, which would make a
-  survival analysis (time to exit) possible. They cannot be scraped, because the
-  LinkedIn scraper ran once.
+- Exit and shutdown dates for the 575 companies that were acquired, went
+  public or became inactive are being looked up from public sources (about 200
+  are found so far). Once they are complete, a survival analysis (time to exit)
+  becomes possible. The LinkedIn scraper ran once, so these dates cannot come
+  from it.
 - Test H5 (relevant experience) if fuller work histories become available.
 - Optional extensions: causal forests for different effects by industry, whether
   VC funding favors younger founders, and a founder replacement analysis.

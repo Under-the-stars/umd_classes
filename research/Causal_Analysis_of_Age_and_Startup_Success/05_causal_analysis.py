@@ -9,7 +9,7 @@
 # conditional causal estimates under stated assumptions, and the E-values and placebo checks below show how fragile they are.
 #
 # Estimators: g-computation (outcome model), IPW and AIPW (propensity weighting), 1:1 propensity matching (ATT, point estimate).
-# Hidden-bias checks: E-values (all estimators) and Rosenbaum bounds (matched pairs).
+# Hidden-bias checks: E-values (all estimators) and Rosenbaum bounds (matched pairs, including a same-batch one-founder-per-company design).
 # Confidence intervals come from resampling whole COMPANIES (cofounders share an outcome).
 #
 # Same four input files as 03/04. pip install pandas openpyxl numpy scipy statsmodels scikit-learn matplotlib
@@ -547,6 +547,88 @@ for scen, ykey, mask in SCEN[:2]:
     rosenbaum("H3 Master's/PhD vs bachelor's", d0, "has_grad", scenario=scen)
     rosenbaum(f"H1 Age {AGE_SPLIT}+ vs younger", d0, "age_old", scenario=scen)
 pd.DataFrame(rb_rows).to_csv(V3 / "rosenbaum_bounds.csv", index=False)
+
+
+# %% 10c. Cleaner matched design: same YC batch, one founder per company, company-level intervals
+# Why: cofounders share one outcome, so the pairs above are not fully independent, and matching on one score can mix batches.
+# Here every pair is from the same batch group, each company contributes at most one founder, and the interval comes from
+# resampling companies. The founder kept for each company is drawn at random, so the whole procedure is repeated N_DRAWS times.
+N_DRAWS = int(os.environ.get("N_DRAWS", 40))
+
+def match_once(d, treat, num, r):
+    one = d.sample(frac=1, random_state=int(r.integers(1_000_000_000))).drop_duplicates("company_id").reset_index(drop=True)
+    X = design(one, list(num), ["sector", "region"]).values
+    t = one[treat].values.astype(int); yy = one["success"].values.astype(int); bt = one["batch_fe"].values
+    ps = LogisticRegression(C=1.0, max_iter=2000).fit(X, t).predict_proba(X)[:, 1].clip(0.03, 0.97)
+    lps = np.log(ps / (1 - ps)); cal = 0.2 * lps.std()
+    used = np.zeros(len(one), bool); pairs = []
+    for i in r.permutation(np.where(t == 1)[0]):
+        cand = np.where((t == 0) & (~used) & (bt == bt[i]))[0]
+        if len(cand) == 0: continue
+        j = cand[np.argmin(np.abs(lps[cand] - lps[i]))]
+        if abs(lps[j] - lps[i]) <= cal:
+            used[j] = True; pairs.append((yy[i], yy[j]))
+    return np.array(pairs).reshape(-1, 2), int(t.sum())
+
+def worst_p(pr, g):
+    n10 = int(((pr[:, 0] == 1) & (pr[:, 1] == 0)).sum()); n01 = int(((pr[:, 0] == 0) & (pr[:, 1] == 1)).sum()); n = n10 + n01
+    if n == 0: return 1.0
+    k = n10 if n10 >= n01 else n01
+    return min(1.0, 2 * binom.sf(k - 1, n, g / (1 + g)))
+
+v2_rows = []
+def matched_v2(label, d, treat, num=(), scenario=""):
+    d = d.dropna(subset=[treat, "success"]).reset_index(drop=True)
+    if d[treat].sum() < 20:
+        print(f"\n--- Matched design v2: {label} [{scenario}] too few treated founders, skipped ---"); return
+    rds, npairs, ntreat, pg = [], [], [], []
+    for _ in range(N_DRAWS):
+        pr, nt = match_once(d, treat, num, rng)
+        if len(pr) < 20: continue
+        rds.append(pr[:, 0].mean() - pr[:, 1].mean()); npairs.append(len(pr)); ntreat.append(nt)
+        pg.append([worst_p(pr, g) for g in GAMMAS])
+    if not rds:
+        print(f"\n--- Matched design v2: {label} [{scenario}] no usable matches ---"); return
+    groups = {k: g for k, g in d.groupby("company_id")}; ids = list(groups); bs = []
+    for _ in range(N_BOOT_C):
+        pk = rng.choice(len(ids), len(ids), replace=True)
+        dd = pd.concat([groups[ids[k]].assign(company_id=i) for i, k in enumerate(pk)], ignore_index=True)
+        try:
+            pr, _ = match_once(dd, treat, num, rng)
+            if len(pr) >= 20: bs.append(pr[:, 0].mean() - pr[:, 1].mean())
+        except Exception:
+            pass
+    est = float(np.mean(rds)); lo, hi = np.nanpercentile(bs, [2.5, 97.5]) if len(bs) > 10 else (np.nan, np.nan)
+    med = np.median(np.array(pg), axis=0)
+    ok = [g for g, p in zip(GAMMAS, med) if p < 0.05]
+    print(f"\n--- Matched design v2: {label} [{scenario}] ---")
+    print(f"  pairs per draw (median): {int(np.median(npairs))} of {int(np.median(ntreat))} treated companies; same-batch matches only")
+    print(f"  matched risk difference: {est:+.3f} [{lo:+.3f}, {hi:+.3f}]  (95% interval from resampling companies)")
+    print("  Rosenbaum bounds, median worst-case p over draws: " + " | ".join(f"{g:g}: {p:.3f}" for g, p in zip(GAMMAS, med)))
+    if not ok:
+        print("  Result: not significant even with no hidden bias (Gamma = 1).")
+    elif ok[-1] == GAMMAS[-1]:
+        print(f"  Result: significant up to the largest Gamma tested ({GAMMAS[-1]:g}).")
+    else:
+        print(f"  Result: significant (p < 0.05) up to Gamma = {ok[-1]:g}.")
+    v2_rows.append(dict(scenario=scenario, treatment=label, pairs_median=int(np.median(npairs)), risk_difference=est,
+                        lo=lo, hi=hi, gamma_holds_to=(ok[-1] if ok else np.nan)))
+
+for scen, ykey, mask in SCEN[:2]:
+    d0 = prep(ykey, mask)
+    matched_v2("H2 Ivy League", d0, "ivy", scenario=scen)
+    matched_v2("H3 Master's/PhD vs bachelor's", d0, "has_grad", scenario=scen)
+    matched_v2(f"H1 Age {AGE_SPLIT}+ vs younger", d0, "age_old", scenario=scen)
+mv2 = pd.DataFrame(v2_rows); mv2.to_csv(V3 / "matched_design_v2.csv", index=False)
+if len(mv2):
+    fig, ax = plt.subplots(figsize=(8, 0.5 * len(mv2) + 1.5))
+    ax.errorbar(mv2.risk_difference, range(len(mv2)),
+                xerr=[np.maximum(mv2.risk_difference - mv2.lo, 0), np.maximum(mv2.hi - mv2.risk_difference, 0)],
+                fmt="o", color="#2b4c7e", capsize=3)
+    ax.axvline(0, color="grey", ls="--"); ax.set_yticks(range(len(mv2)))
+    ax.set_yticklabels([f"{t} [{s}]" for t, s in zip(mv2.treatment, mv2.scenario)], fontsize=8); ax.invert_yaxis()
+    ax.set_xlabel("matched risk difference in probability of exit (same batch, one founder per company, 95% CI)")
+    ax.set_title("Cleaner matched design"); plt.tight_layout(); plt.savefig(V3 / "matched_design_v2.png", dpi=200); plt.show()
 
 
 # %% 11. H1 as a dose-response: effect of +5 years of age (g-computation)
