@@ -364,7 +364,7 @@ companies resampled), g-computation, on all cohorts and on mature cohorts.*
 | Ivy League | -2.3 points (-11.7 to +6.8) | -5.3 (-14.3 to +6.6) |
 | Master's or PhD vs bachelor's only | +2.6 (-5.4 to +9.5) | +1.8 (-7.0 to +10.0) |
 | Age 30 or older vs younger | +4.4 (-4.7 to +12.1) | +6.4 (-1.8 to +16.0) |
-| +5 years of age | +2.8 (-1.1 to +7.0) | +3.7 (about 0.0 to +8.5) |
+| +5 years of age | +2.8 (-2.0 to +6.7) | +3.7 (-0.2 to +8.1) |
 
 - IPW and AIPW agree with g-computation to within about 2 points, and adding
   age or education to the models changes little.
